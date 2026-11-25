@@ -10,6 +10,15 @@ Esse projeto tem como objetivo replicar o TabNews utilizando agentes de IA duran
 
 - [Next.js](https://nextjs.org) 16 (App Router) com React 19
 - CSS puro (`app/globals.css`), sem bibliotecas de UI
+- [ESLint](https://eslint.org) com `eslint-config-next` (Core Web Vitals) e [Prettier](https://prettier.io) para formatação
+
+## Qualidade de código
+
+```bash
+npm run lint          # ESLint
+npm run format        # formata tudo com Prettier
+npm run format:check  # só verifica a formatação
+```
 
 ## Como rodar
 
