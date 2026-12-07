@@ -35,7 +35,6 @@ export default function Home() {
             </Suspense>
           </div>
           <p className="caption">Atualizado a cada minuto</p>
-          <a href='/'   className="caption">Voltar ao início</a>
         </section>
       </main>
     </>
