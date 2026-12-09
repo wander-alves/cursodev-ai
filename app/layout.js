@@ -8,7 +8,7 @@ export const metadata = {
 // Pinta o fundo escuro antes do CSS carregar, evitando o flash branco.
 export const viewport = {
   colorScheme: "dark",
-  themeColor: "#0b0708",
+  themeColor: "#121212",
 };
 
 export default function RootLayout({ children }) {
