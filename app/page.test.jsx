@@ -2,9 +2,9 @@ import { afterEach, describe, expect, test } from "vitest";
 import { cleanup, render, screen } from "@testing-library/react";
 import Home from "./page";
 
-afterEach(cleanup);
-
 describe("Home", () => {
+  afterEach(cleanup);
+
   test("exibe o título como único cabeçalho da página", () => {
     render(<Home />);
 
