@@ -25,3 +25,28 @@ jobs:
 
       - name: Executar testes
         run: npm test
+
+  e2e:
+    name: E2E
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      # O setup dos testes sobe o Postgres via Docker Compose e inicia o
+      # `next dev` com as configurações do .env.development.
+      - name: Executar testes E2E
+        run: npm run test:e2e
+
+      - name: Encerrar serviços
+        if: ${{ always() }}
+        run: npm run services:down

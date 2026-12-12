@@ -9,6 +9,27 @@ export default defineConfig({
     lang: "jsx",
   },
   test: {
-    environment: "jsdom",
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: "unit",
+          environment: "jsdom",
+          include: ["app/**/*.test.{js,jsx}", "lib/**/*.test.{js,jsx}"],
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: "e2e",
+          environment: "node",
+          include: ["tests/e2e/**/*.test.js"],
+          globalSetup: ["tests/e2e/global-setup.js"],
+          // O primeiro acesso a uma rota no `next dev` inclui a compilação.
+          testTimeout: 60_000,
+          hookTimeout: 120_000,
+        },
+      },
+    ],
   },
 });
