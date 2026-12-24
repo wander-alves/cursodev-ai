@@ -25,6 +25,7 @@ export default defineConfig({
           environment: "node",
           include: ["tests/e2e/**/*.test.js"],
           globalSetup: ["tests/e2e/global-setup.js"],
+          setupFiles: ["tests/e2e/load-env.js"],
           // O primeiro acesso a uma rota no `next dev` inclui a compilação.
           testTimeout: 60_000,
           hookTimeout: 120_000,
