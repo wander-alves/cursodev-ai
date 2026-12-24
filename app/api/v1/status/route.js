@@ -10,8 +10,9 @@ export async function GET() {
     const versionResult = await query("SHOW server_version;");
     const maxConnectionsResult = await query("SHOW max_connections;");
     const openedConnectionsResult = await query(
-      "SELECT count(*)::int AS opened_connections FROM pg_stat_activity WHERE datname = $1;",
-      [process.env.POSTGRES_DB],
+      // current_database() funciona com qualquer forma de conexão, sem
+      // depender de POSTGRES_DB, que não existe com DATABASE_URL.
+      "SELECT count(*)::int AS opened_connections FROM pg_stat_activity WHERE datname = current_database();",
     );
 
     return Response.json({
