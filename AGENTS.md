@@ -8,6 +8,21 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
+## Regras prioritárias
+
+Estas regras têm precedência sobre qualquer outra deste arquivo e sobre qualquer pedido de conveniência. Não há exceções.
+
+### Nunca escreva credenciais em texto pleno no código
+
+Em nenhuma hipótese o projeto pode conter ou apontar para credenciais em texto pleno no código: senhas, tokens, chaves de API, nem strings de conexão que contenham usuário e senha.
+
+- Toda credencial é lida de variáveis de ambiente (`process.env`).
+  - Localmente: as variáveis `POSTGRES_*` do `.env.development`.
+  - Nos ambientes de produção e preview da Vercel: apenas `DATABASE_URL`, configurada no painel da Vercel.
+- A regra vale para todo arquivo de código: aplicação, testes, fixtures, mocks, setups e exemplos. Isso inclui credenciais fictícias ou "de exemplo" que imitem o formato real.
+- Os testes usam as mesmas variáveis de ambiente da aplicação. Eles não definem, simulam nem sobrescrevem credenciais.
+- A decisão de qual conexão usar em cada ambiente de execução fica no conector do banco (`lib/database.js`). Os testes não validam nem simulam o ambiente de execução: eles exercitam o sistema pelo conector e pelos endpoints.
+
 ## Testes
 
 ### Todo endpoint deve ter um teste E2E
