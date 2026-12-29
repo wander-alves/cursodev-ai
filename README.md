@@ -24,6 +24,13 @@ Antes de cada commit, um hook de pre-commit do [Husky](https://typicode.github.i
 
 ## Como rodar
 
+O projeto usa o Node 26, fixado no `.nvmrc` (o CI lê o mesmo arquivo). Com o [nvm](https://github.com/nvm-sh/nvm):
+
+```bash
+nvm install
+nvm use
+```
+
 ```bash
 npm install
 npm run dev
