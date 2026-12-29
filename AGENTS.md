@@ -23,6 +23,33 @@ Em nenhuma hipótese o projeto pode conter ou apontar para credenciais em texto 
 - Os testes usam as mesmas variáveis de ambiente da aplicação. Eles não definem, simulam nem sobrescrevem credenciais.
 - A decisão de qual conexão usar em cada ambiente de execução fica no conector do banco (`lib/database.js`). Os testes não validam nem simulam o ambiente de execução: eles exercitam o sistema pelo conector e pelos endpoints.
 
+## Fluxo de desenvolvimento
+
+### Siga o GitHub Flow
+
+Todo trabalho segue o GitHub Flow: a `main` é sempre estável e implantável, e toda mudança entra nela por meio de um Pull Request vindo de uma branch própria. Ninguém faz commit direto na `main`.
+
+1. **Ao iniciar o trabalho, atualize a `main` local** antes de criar a branch:
+   ```bash
+   git switch main
+   git pull origin main
+   ```
+2. **Crie uma branch descritiva a partir da `main` atualizada**, com prefixo do tipo da mudança (`feat/`, `fix/`, `docs/`, `test/`, `chore/`, `refactor/`). Exemplo: `git switch -c feat/nome-da-mudanca`.
+3. **Faça commits pequenos e descritivos** na branch e publique-a no remoto (`git push -u origin <branch>`).
+4. **Abra um Pull Request para a `main`** descrevendo o que mudou e por quê. O CI (`.github/workflows/test.yml`) deve passar antes do merge.
+5. **Faça o merge do Pull Request na `main`.**
+6. **Ao finalizar o merge, atualize a `main` local** de novo:
+   ```bash
+   git switch main
+   git pull origin main
+   ```
+7. **Ao finalizar o merge, delete a branch nos repositórios local e remoto.** Nenhuma branch além da `main` deve sobrar depois do merge:
+   ```bash
+   git branch -d <branch>
+   git push origin --delete <branch>
+   git fetch --prune
+   ```
+
 ## Testes
 
 ### Todo endpoint deve ter um teste E2E
