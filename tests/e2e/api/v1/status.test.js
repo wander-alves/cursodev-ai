@@ -1,4 +1,4 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import { query } from "../../../../lib/database";
 import { BASE_URL } from "../../global-setup";
 
@@ -43,5 +43,24 @@ describe("GET /api/v1/status", () => {
     expect(database.opened_connections).toBeLessThanOrEqual(
       expected.maxConnections,
     );
+  });
+
+  // FALHA INTENCIONAL: mock em teste E2E (reprovado pelo lint).
+  test("usa um mock", async () => {
+    vi.spyOn(Date, "now").mockReturnValue(0);
+
+    const response = await fetch(`${BASE_URL}/api/v1/status`);
+
+    expect(response.status).toBe(200);
+  });
+
+  // FALHA INTENCIONAL: o laço não tem itens, então o `expect` nunca roda
+  // (reprovado pelo `expect.requireAssertions`).
+  test("tem um expect que não é executado", () => {
+    const responses = [];
+
+    for (const response of responses) {
+      expect(response.status).toBe(200);
+    }
   });
 });

@@ -2,6 +2,8 @@ import { query } from "../../../../lib/database";
 
 export async function GET() {
   const updatedAt = new Date().toISOString();
+  // FALHA INTENCIONAL: variável não utilizada.
+  const unusedVariable = "nunca usada";
 
   try {
     // Em sequência, e não em paralelo: cada consulta abre a própria
