@@ -20,6 +20,10 @@ npm run format        # formata tudo com Prettier
 npm run format:check  # só verifica a formatação
 ```
 
+O ESLint soma as regras recomendadas do JavaScript (`@eslint/js`) e um conjunto de boas práticas às do Next.js. Nos testes há também as regras de [`@vitest/eslint-plugin`](https://github.com/vitest-dev/eslint-plugin-vitest).
+
+Nos testes E2E (`tests/e2e/`), o lint proíbe mocks, stubs e spies (o `vi` e bibliotecas como `msw`, `nock` e `sinon`), e o Vitest reprova o teste que termina sem executar nenhum `expect` (`expect.requireAssertions`).
+
 Antes de cada commit, um hook de pre-commit do [Husky](https://typicode.github.io/husky) roda o [lint-staged](https://github.com/lint-staged/lint-staged) nos arquivos em stage. Nos arquivos JavaScript ele roda `eslint --fix` e depois `prettier --write`; nos demais, só o Prettier. O que for corrigido automaticamente entra no commit. Se sobrar algum erro, o commit é bloqueado. O hook é instalado sozinho pelo script `prepare` ao rodar `npm install`.
 
 ## Como rodar
