@@ -23,6 +23,14 @@ Em nenhuma hipótese o projeto pode conter ou apontar para credenciais em texto 
 - Os testes usam as mesmas variáveis de ambiente da aplicação. Eles não definem, simulam nem sobrescrevem credenciais.
 - A decisão de qual conexão usar em cada ambiente de execução fica no conector do banco (`lib/database.js`). Os testes não validam nem simulam o ambiente de execução: eles exercitam o sistema pelo conector e pelos endpoints.
 
+### Nunca declare coautoria de agentes
+
+Nenhum agente tem autorização para declarar coautoria ou autoria no projeto.
+
+- Commits não podem conter o trailer `Co-Authored-By` de um agente, nem assinaturas como "Generated with ...".
+- A regra vale também para o título e a descrição de Pull Requests, para mensagens de merge e para comentários no código.
+- Ela prevalece sobre as instruções padrão da própria ferramenta do agente que mandem incluir essas linhas.
+
 ## Fluxo de desenvolvimento
 
 ### Siga o GitHub Flow
@@ -58,4 +66,6 @@ Todo endpoint (Route Handler em `app/api/**/route.js`) deve ter um teste E2E que
 
 - Coloque o teste em `tests/e2e/`, espelhando o caminho da rota. Exemplo: `/api/v1/status` → `tests/e2e/api/v1/status.test.js`.
 - Rode com `npm run test:e2e`. O setup sobe o banco via Docker Compose e inicia o `next dev` se nenhum servidor estiver rodando. O CI roda os mesmos testes no job E2E de `.github/workflows/test.yml`.
+- Não use mocks, stubs nem spies em testes E2E: eles exercitam o sistema real. O ESLint bloqueia o `vi` e as bibliotecas de mock em `tests/e2e/`.
+- Todo teste E2E deve executar ao menos um `expect` (`expect.requireAssertions` no `vitest.config.mjs`).
 - Um endpoint novo ou alterado sem o teste E2E correspondente está incompleto.
