@@ -7,8 +7,9 @@ permissions:
   contents: read
 
 jobs:
-  eslint:
-    name: ESLint
+  lint:
+    # O nome é o do check obrigatório na regra de proteção da `main`.
+    name: ESLint e Prettier
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -26,21 +27,7 @@ jobs:
       - name: Executar ESLint
         run: npm run lint
 
-  prettier:
-    name: Prettier
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Configurar Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-
-      - name: Instalar dependências
-        run: npm ci
-
       - name: Verificar formatação com Prettier
+        # Roda mesmo se o ESLint falhar, para o job apontar os dois problemas.
+        if: ${{ !cancelled() }}
         run: npm run format:check
