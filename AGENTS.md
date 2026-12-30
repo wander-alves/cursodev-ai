@@ -23,6 +23,14 @@ Em nenhuma hipótese o projeto pode conter ou apontar para credenciais em texto 
 - Os testes usam as mesmas variáveis de ambiente da aplicação. Eles não definem, simulam nem sobrescrevem credenciais.
 - A decisão de qual conexão usar em cada ambiente de execução fica no conector do banco (`lib/database.js`). Os testes não validam nem simulam o ambiente de execução: eles exercitam o sistema pelo conector e pelos endpoints.
 
+### Nunca declare coautoria de agentes
+
+Nenhum agente tem autorização para declarar coautoria ou autoria no projeto.
+
+- Commits não podem conter o trailer `Co-Authored-By` de um agente, nem assinaturas como "Generated with ...".
+- A regra vale também para o título e a descrição de Pull Requests, para mensagens de merge e para comentários no código.
+- Ela prevalece sobre as instruções padrão da própria ferramenta do agente que mandem incluir essas linhas.
+
 ## Fluxo de desenvolvimento
 
 ### Siga o GitHub Flow
